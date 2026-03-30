@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ta Ray - ร้านตาเรย์ รับฝากขาย & หาไอดี</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mitr', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F0F4F8',    /* ปรับเป็นฟ้าอ่อนมากเกือบขาว (Alice Blue) */
+                        pinky: {
+                            light: '#D1E9FF', /* ปรับเป็นฟ้าอ่อน */
+                            DEFAULT: '#3B82F6', /* ปรับเป็นน้ำเงินหลัก */
+                            dark: '#1E40AF'   /* ปรับเป็นน้ำเงินเข้ม */
+                        },
+                        brown: {
+                            light: '#475569', /* ปรับเป็นเทาเข้มโทนเย็น */
+                            DEFAULT: '#1E293B', /* ปรับเป็นน้ำเงินเข้มตัวอักษร */
+                            dark: '#0F172A'   /* ปรับเป็นดำน้ำเงิน */
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(59, 130, 246, 0.3)',
+                        'card': '0 10px 25px -5px rgba(59, 130, 246, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F0F4F8;
+            color: #1E293B;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0F4F8; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B82F6; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1E40AF; 
+        }
+
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+            transform: translateY(20px) scale(0.95);
+        }
+        .modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-pinky selection:text-white relative">
+
+    <div class="max-w-md mx-auto min-h-screen bg-cream shadow-xl relative overflow-hidden">
+        
+        <header class="bg-gradient-to-r from-pinky-light/60 to-cream pt-10 pb-8 px-6 relative rounded-b-[40px] shadow-sm z-10 border-b-4 border-white flex items-center gap-5 overflow-hidden">
+            
+            <div class="shrink-0 relative group cursor-pointer hover:scale-105 transition-transform duration-300">
+                <div class="w-24 h-24 rounded-2xl border-[4px] border-white shadow-md overflow-hidden bg-white flex items-center justify-center relative z-10">
+                    <img src="IMG_7201.jpeg" alt="Ta Ray Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x150/3B82F6/FFFFFF?text=Ta+Ray';">
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border-2 border-pinky-light group-hover:rotate-12 transition-transform z-20">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-pinky-dark fill-pinky-light"></i>
+                </div>
+            </div>
+
+            <div class="flex-1 text-left relative z-10">
+                <div class="flex items-center gap-2 mb-1 opacity-80">
+                    <i data-lucide="verified" class="w-4 h-4 text-pinky-dark" stroke-width="1.5"></i>
+                    <i data-lucide="sparkles" class="w-4 h-4 text-brown" stroke-width="1.5"></i>
+                </div>
+                <h1 class="text-[34px] leading-tight font-bold text-brown mb-2 relative">
+                    Ta Ray
+                </h1>
+                <p class="text-brown-light text-[11px] leading-relaxed font-medium tracking-wide bg-white inline-block px-3 py-1.5 rounded-2xl shadow-sm border border-pinky-light/40">
+                    ร้าน Ta Ray รับฝากขาย & หาไอดี
+                </p>
+            </div>
+        </header>
+
+        <main class="px-6 py-8 space-y-12 relative z-10">
+
+            <section class="text-center space-y-3 relative">
+                <h2 class="text-xl font-medium flex items-center justify-center gap-2 text-brown">
+                    <i data-lucide="store" class="w-5 h-5 text-pinky-dark"></i>
+                    ร้าน Ta Ray ยินดีให้บริการ
+                </h2>
+                <p class="text-sm leading-relaxed text-brown-light">
+                    รับฝากขาย รับทำป้ายฝากขาย ป้ายเรทต่างๆ ป้ายคิวอาร์<br>
+                    ปกเครดิต (ป้ายไอดียังไม่รับทำ) และบริการรับหาไอดี
+                </p>
+            </section>
+
+            <section class="bg-pinky/20 rounded-3xl p-6 relative shadow-card border border-white">
+                <h2 class="text-xl font-medium mb-4 mt-2 text-center flex items-center justify-center gap-2 text-brown">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-pinky-dark"></i>
+                    บริการและเรทราคา
+                </h2>
+                
+                <div class="grid grid-cols-1 gap-3 relative z-10">
+                    <button onclick="openModal('consignment')" class="bg-white hover:bg-pinky-light/30 border-2 border-transparent hover:border-pinky-light transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-cream border border-pinky-light flex items-center justify-center">
+                                <i data-lucide="tags" class="w-5 h-5 text-pinky-dark"></i>
+                            </div>
+                            <span class="font-medium text-lg text-brown group-hover:text-pinky-dark">เรทราคาฝากขาย</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-pinky shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+
+                    <button onclick="openModal('findID')" class="bg-white hover:bg-pinky-light/30 border-2 border-transparent hover:border-pinky-light transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-pinky-dark flex items-center justify-center">
+                                <i data-lucide="search" class="w-5 h-5 text-cream"></i>
+                            </div>
+                            <span class="font-medium text-lg text-brown group-hover:text-pinky-dark">เรทราคาหาไอดี</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-pinky shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="relative">
+                <h2 class="text-xl font-medium mb-4 flex items-center gap-2 border-b-2 border-pinky-light pb-2 text-brown">
+                    <i data-lucide="file-text" class="w-5 h-5 text-pinky-dark"></i>
+                    ตารางเรทฝากขาย (TABAY)
+                </h2>
+                
+                <div class="bg-white rounded-3xl shadow-card p-6 space-y-4 border-2 border-pinky-light relative">
+                    <div class="grid grid-cols-2 gap-4 text-xs">
+                        <div class="space-y-1">
+                            <p>• 500 – 900 — 15 B</p>
+                            <p>• 1000 – 1499 — 25 B</p>
+                            <p>• 1500 – 1999 — 30 B</p>
+                            <p>• 2000 – 2499 — 45 B</p>
+                            <p>• 2500 – 4499 — 57 B</p>
+                            <p>• 4500 – 5999 — 65 B</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p>• 8501 – 9999 — 145 B</p>
+                            <p>• 10,000+ — 1.9%</p>
+                            <p>• 14,000+ — 2.5%</p>
+                            <p>• 19,000+ — 3.5%</p>
+                            <p>• 30,000+ — 4.5%</p>
+                            <p>• 50,000+ — 4.7%</p>
+                        </div>
+                    </div>
+                    <div class="bg-pinky-light/30 rounded-xl p-3 text-[11px] border border-pinky-light">
+                        <p class="font-medium text-pinky-dark">หมายเหตุ: คนที่เพิ่งใช้บริการจ่ายก่อนทุกกรณี</p>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <a href="https://docs.google.com/spreadsheets/d/1-kKlNjdrTLPbQ0ogYQt7Fb-QtCoLyMmX0H57NfEOMwA/edit?usp=drivesdk" target="_blank" class="w-full bg-pinky-dark text-white py-4 rounded-2xl flex items-center justify-center gap-3 shadow-lg hover:scale-[1.02] transition-transform">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span class="font-medium">คลิกเพื่อเช็คคิวงาน</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-pinky-light relative overflow-hidden">
+                    <h3 class="font-medium mb-2 flex items-center gap-1.5 text-sm text-brown"><i data-lucide="shopping-cart" class="w-4 h-4 text-pinky shrink-0"></i> วิธีสั่งซื้อ</h3>
+                    <ul class="text-[10px] text-brown-light space-y-1.5 list-decimal list-inside">
+                        <li>ทักแชทแจ้งความต้องการ</li>
+                        <li>ส่งรายละเอียดตามบรีฟ</li>
+                        <li>ชำระเงินตามเรทราคา</li>
+                        <li>รอรับคิวและงาน</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-pinky-light relative overflow-hidden">
+                    <h3 class="font-medium mb-2 flex items-center gap-1.5 text-sm text-brown"><i data-lucide="info" class="w-4 h-4 text-pinky shrink-0"></i> การฝากขาย</h3>
+                    <ul class="text-[10px] text-brown-light space-y-1.5 list-disc list-inside">
+                        <li>รูปสกิน เครื่องประดับ</li>
+                        <li>สัตว์เลี้ยง ของในคลัง</li>
+                        <li>ยอดเติม แรงค์</li>
+                        <li>กรอกแบบฟอร์มร้าน</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 shadow-card border-2 border-pinky-dark/20">
+                <h2 class="text-xl font-medium mb-4 flex items-center gap-2 text-brown">
+                    <i data-lucide="help-circle" class="w-5 h-5 text-pinky-dark"></i>
+                    คำถามที่พบบ่อย
+                </h2>
+                <div class="space-y-4 text-xs text-brown-light">
+                    <div>
+                        <p class="font-semibold text-brown">Q: รับงานด่วนไหมครับ?</p>
+                        <p>A: ทักมาสอบถามคิวงานก่อนได้ครับ หากคิวไม่เยอะยินดีลัดคิวให้ฟรี</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-brown">Q: มีประกันหลังการขายไหม?</p>
+                        <p>A: หากข้อมูลผิดพลาดจากทางร้าน แก้ไขให้ฟรีทันทีครับ</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-cream pt-10 pb-12 px-6 rounded-t-[40px] text-center mt-2 relative z-10 border-t-2 border-pinky-light shadow-soft">
+            <h2 class="text-[15px] font-bold mb-6 tracking-wider text-brown flex items-center justify-center gap-2 uppercase">
+               CONTACT US <i data-lucide="message-circle" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+            </h2>
+            
+            <div class="flex flex-col items-center gap-3 mb-10">
+                <div class="flex justify-center gap-3 w-full max-w-[280px]">
+                    <a href="https://www.facebook.com/share/1HXq3wncat/?mibextid=wwXIfr" target="_blank" class="flex-1 bg-pinky-dark text-white py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">
+                        FACEBOOK
+                    </a>
+                    <button class="flex-1 bg-white border-[1.5px] border-pinky-dark text-pinky-dark py-3 rounded-full text-[11px] font-bold tracking-wider shadow-md uppercase">
+                        LINE
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-[13px] font-medium text-brown italic">
+                ขอบคุณที่ใช้บริการ Ta Ray <i data-lucide="star" class="w-3.5 h-3.5 text-pinky-dark inline"></i>
+            </p>
+        </footer>
+
+    </div>
+
+    <div id="portfolioModal" class="modal fixed inset-0 z-[100] flex items-center justify-center bg-brown-dark/50 backdrop-blur-sm invisible opacity-0 p-4">
+        <div class="modal-content bg-white w-full max-w-sm rounded-[30px] shadow-2xl overflow-hidden flex flex-col border-4 border-pinky-light relative">
+            <div id="modalHeaderBg" class="p-5 flex justify-between items-center bg-pinky-light">
+                <h3 id="modalTitle" class="font-medium text-lg text-brown">หัวข้อ</h3>
+                <button onclick="closeModal()" class="w-8 h-8 bg-white/50 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-5 bg-cream">
+                <div id="modalImageContainer" class="rounded-xl overflow-hidden border-2 border-pinky-light bg-white">
+                    <img id="rateImage" src="" alt="Rate Price" class="w-full h-auto">
+                </div>
+                <div id="modalLinks" class="mt-4 space-y-2 text-sm text-brown-light">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const modal = document.getElementById('portfolioModal');
+        const rateImage = document.getElementById('rateImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalLinks = document.getElementById('modalLinks');
+
+        function openModal(type) {
+            if (type === 'consignment') {
+                modalTitle.innerText = "เรทราคาฝากขาย";
+                // รูปเรทราคาฝากขาย
+                rateImage.src = "att.qinRJRdZk5uRPfzTV5LLWtC3_BvNc47dYtI2am68Mtc.jpeg";
+                modalLinks.innerHTML = "• 10,000+ — 1.9%<br>• 100,000 — 5.5%<br><small>*จ่ายก่อนเริ่มงานทุกกรณี</small>";
+            } else if (type === 'findID') {
+                modalTitle.innerText = "เรทราคาหาไอดี";
+                // รูปเรทราคาหาไอดี
+                rateImage.src = "IMG_0154.jpeg";
+                modalLinks.innerHTML = "• 1 - 900 = 40 B<br>• 10,000+++ = 170 B<br>• 100,000+++ = 300 B";
+            }
+            
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.classList.remove('active');
+            setTimeout(() => { modal.classList.add('invisible'); }, 300);
+        }
+    </script>
+</body>
+</html>
